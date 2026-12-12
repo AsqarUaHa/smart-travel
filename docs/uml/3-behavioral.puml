@@ -1,0 +1,61 @@
+@startuml behavioral
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+package "Strategy" #F0FFF4 {
+  class PriceCalculator {
+    -strategy : DiscountStrategy
+    +setStrategy(s)
+    +discountFor(amount, ctx)
+  }
+  abstract class DiscountStrategy {
+    +key, label
+    +isApplicable(ctx)
+    +{abstract} calculate(amount, ctx)
+  }
+  class NoDiscount
+  class VipDiscount {
+    10%
+  }
+  class SeasonalDiscount {
+    5%
+  }
+  class GroupDiscount {
+    12%, travelers >= 5
+  }
+  PriceCalculator o--> DiscountStrategy
+  DiscountStrategy <|-- NoDiscount
+  DiscountStrategy <|-- VipDiscount
+  DiscountStrategy <|-- SeasonalDiscount
+  DiscountStrategy <|-- GroupDiscount
+}
+
+package "Observer" #F7F0FF {
+  class Subject {
+    -observers : Set
+    +attach(o)
+    +detach(o)
+    +notify(data)
+  }
+  class QuoteSubject {
+    +quote
+    +setQuote(q)
+  }
+  abstract class QuoteObserver {
+    +{abstract} update(data)
+  }
+  class SummaryPanel {
+    +update(data)
+  }
+  class CurrencyPanel {
+    +update(data)
+  }
+  Subject <|-- QuoteSubject
+  Subject o--> "*" QuoteObserver
+  QuoteObserver <|-- SummaryPanel
+  QuoteObserver <|-- CurrencyPanel
+}
+@enduml

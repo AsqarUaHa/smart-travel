@@ -98,7 +98,7 @@ const PATTERN_DEMOS = [
     demo() {
       const q = new SmartTravelFacade().quote({ tourId: 'rome', packageLevel: 'premium', travelers: 2, discountKey: 'vip',
         services: ['insurance'], promoCode: 'smart2026', paymentMethod: 'wallet', date: Utils.todayLocal() });
-      return `facade.quote(...) бір шақыруы ішінде: Abstract Factory, Decorator, Strategy, промокод\n` +
+      return `facade.quote(...) бір шақыруы ішінде: пакет, Decorator, Strategy, промокод\n` +
         q.lines.map((l) => `  ${l.name}: ${Utils.money(l.amount)}`).join('\n') + `\n  ЖАЛПЫ: ${Utils.money(q.total)}`;
     }
   },
@@ -259,10 +259,13 @@ const PATTERN_DEMOS = [
   }
 ];
 
+const FEATURED_PATTERNS = ['Singleton', 'Builder', 'Facade', 'Decorator', 'Strategy', 'Observer'];
+const SHOWN_DEMOS = PATTERN_DEMOS.filter((p) => FEATURED_PATTERNS.includes(p.name));
+
 window.addEventListener('DOMContentLoaded', () => {
   const tbody = document.querySelector('#patternTable tbody');
   const e = Utils.escapeHtml;
-  tbody.innerHTML = PATTERN_DEMOS.map((p, i) => `
+  tbody.innerHTML = SHOWN_DEMOS.map((p, i) => `
     <tr>
       <td>${i + 1}</td>
       <td><b>${e(p.name)}</b><br><span class="muted">${e(p.ru)}</span></td>
@@ -277,7 +280,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const out = document.getElementById(`demo-${i}`);
     out.hidden = false;
     try {
-      out.textContent = PATTERN_DEMOS[i].demo();
+      out.textContent = SHOWN_DEMOS[i].demo();
       out.style.borderColor = '#9fbfa3';
       return true;
     } catch (err) {
@@ -293,7 +296,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('runAll').addEventListener('click', () => {
-    const ok = PATTERN_DEMOS.map((_, i) => run(i)).filter(Boolean).length;
-    document.getElementById('summaryLine').textContent = `Сәтті орындалды: ${ok} / ${PATTERN_DEMOS.length}`;
+    const ok = SHOWN_DEMOS.map((_, i) => run(i)).filter(Boolean).length;
+    document.getElementById('summaryLine').textContent = `Сәтті орындалды: ${ok} / ${SHOWN_DEMOS.length}`;
   });
 });

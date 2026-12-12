@@ -1,131 +1,58 @@
 @startuml structural
-title Smart Travel — Структурные паттерны
+!pragma layout smetana
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam shadowing false
+skinparam defaultFontName Arial
+allowmixing
 
-package "Adapter" #F2F9FF {
-  interface PaymentProcessor {
-    +pay(amountKzt, booking) : Result
-    +isInstant
+package "Facade" #EEEEEE {
+  class SmartTravelFacade {
+    +quote(selection)
+    +confirmBooking(selection, customer, channel)
+    +payBooking(id)
+    +cancelBooking(id)
+    +repeatBooking(id)
+    +statistics()
+    +exportCsv()
   }
-  class CardPaymentAdapter
-  class WalletPaymentAdapter
-  class OfficePaymentAdapter
-  class BankCardGateway {
-    +chargeCard(amountTiyn, desc)
-  }
-  class MobileWalletApi {
-    +requestPayment({token,sum,currency})
-  }
-  class OfficeCashDesk {
-    +reserve(orderNo, sumText)
-  }
-  PaymentProcessor <|.. CardPaymentAdapter
-  PaymentProcessor <|.. WalletPaymentAdapter
-  PaymentProcessor <|.. OfficePaymentAdapter
-  CardPaymentAdapter --> BankCardGateway
-  WalletPaymentAdapter --> MobileWalletApi
-  OfficePaymentAdapter --> OfficeCashDesk
 }
-
-package "Bridge" #FFF8F0 {
-  abstract class Notification {
-    #channel : MessageChannel
-    +notify(booking)
-    +{abstract} buildText(booking)
-  }
-  class BookingConfirmedNotification
-  class PaymentReceivedNotification
-  class BookingCancelledNotification
-  abstract class MessageChannel {
-    +send(to, text)
-  }
-  class SmsChannel
-  class WhatsAppChannel
-  class TelegramChannel
-  Notification <|-- BookingConfirmedNotification
-  Notification <|-- PaymentReceivedNotification
-  Notification <|-- BookingCancelledNotification
-  MessageChannel <|-- SmsChannel
-  MessageChannel <|-- WhatsAppChannel
-  MessageChannel <|-- TelegramChannel
-  Notification o-right-> MessageChannel : bridge
-}
-
-package "Composite" #F0FFF4 {
-  abstract class ProgramComponent {
-    +getHours()
-    +getActivityCount()
-    +render()
-  }
-  class Activity
-  class ProgramGroup {
-    -children : ProgramComponent[]
-    +add(c) / remove(c)
-  }
-  ProgramComponent <|-- Activity
-  ProgramComponent <|-- ProgramGroup
-  ProgramGroup o--> "*" ProgramComponent
-}
+rectangle "index.html / booking.html" as Pages
+Pages --> SmartTravelFacade
 
 package "Decorator" #FFF0F6 {
   abstract class PriceComponent {
+    +{abstract} getCost()
+    +{abstract} getLines()
+  }
+  class BaseTourPrice {
+    -tour, pkg, travelers
     +getCost()
     +getLines()
   }
-  class BaseTourPrice
   abstract class ServiceDecorator {
-    #wrapped : PriceComponent
+    -wrapped : PriceComponent
+    +getCost()
+    +getLines()
   }
-  class TransferDecorator
-  class InsuranceDecorator
-  class GuideDecorator
+  class TransferDecorator {
+    price = 25000
+  }
+  class InsuranceDecorator {
+    price = 15000
+  }
+  class GuideDecorator {
+    price = 40000
+  }
   PriceComponent <|-- BaseTourPrice
   PriceComponent <|-- ServiceDecorator
-  ServiceDecorator o--> PriceComponent
+  ServiceDecorator o--> PriceComponent : wrapped
   ServiceDecorator <|-- TransferDecorator
   ServiceDecorator <|-- InsuranceDecorator
   ServiceDecorator <|-- GuideDecorator
 }
 
-package "Flyweight" #F7F0FF {
-  class Country <<flyweight>> {
-    +code, name, flag, currency, language
-  }
-  class CountryFactory {
-    -{static} pool : Map
-    +{static} get(code) : Country
-  }
-  CountryFactory o--> "*" Country
-}
-
-package "Proxy" #FFFFF0 {
-  interface RateService {
-    +getRate(currency)
-  }
-  class DemoRateService
-  class CachedRateProxy {
-    -cache : Map
-    +getRate(currency)
-    +convert(amount, currency)
-  }
-  RateService <|.. DemoRateService
-  RateService <|.. CachedRateProxy
-  CachedRateProxy --> DemoRateService
-}
-
-package "Facade" #EEEEEE {
-  class SmartTravelFacade {
-    +quote(selection)
-    +confirmBooking(sel, customer, channel)
-    +payBooking(id) / cancelBooking(id)
-    +repeatBooking(id)
-    +statistics() / exportCsv()
-  }
-}
-SmartTravelFacade ..> PaymentProcessor
-SmartTravelFacade ..> Notification
-SmartTravelFacade ..> PriceComponent
-SmartTravelFacade --> CachedRateProxy
+rectangle "Subsystem:\nPackageFactory, DiscountStrategy,\nValidationChains, BookingDirector,\nPaymentMethods, Notification,\nBookingRepository" as Sub
+SmartTravelFacade --> Sub
+SmartTravelFacade ..> PriceComponent : quote()
 @enduml

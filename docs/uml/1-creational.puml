@@ -1,100 +1,49 @@
 @startuml creational
-title Smart Travel — Порождающие паттерны
+!pragma layout smetana
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam shadowing false
+skinparam defaultFontName Arial
 
-package "Factory Method" #F2F9FF {
-  abstract class Tour {
-    +id, name, price, days
-    +country : Country
-    +program : ProgramGroup
-    +{abstract} category
-    +{abstract} accept(visitor, booking)
+package "Builder" #F2F9FF {
+  class BookingDirector {
+    -builder : BookingBuilder
+    +buildFromSelection(selection, customer, channel, quote) : Booking
   }
-  class BeachTour {
-    +sea
-  }
-  class CityTour {
-    +landmarks[]
-  }
-  class ExcursionTour {
-    +guideLanguage
-  }
-  Tour <|-- BeachTour
-  Tour <|-- CityTour
-  Tour <|-- ExcursionTour
-
-  abstract class TourCreator {
-    +{abstract} createTour(data) : Tour
-    +register(data) : Tour
-  }
-  class BeachTourCreator
-  class CityTourCreator
-  class ExcursionTourCreator
-  TourCreator <|-- BeachTourCreator
-  TourCreator <|-- CityTourCreator
-  TourCreator <|-- ExcursionTourCreator
-  BeachTourCreator ..> BeachTour : creates
-  CityTourCreator ..> CityTour : creates
-  ExcursionTourCreator ..> ExcursionTour : creates
-}
-
-package "Abstract Factory" #FFF8F0 {
-  abstract class PackageFactory {
-    +{abstract} createHotel() : Hotel
-    +{abstract} createTransport() : Transport
-    +{abstract} createMeal() : Meal
-    +createPackage()
-  }
-  class EconomyPackageFactory
-  class ComfortPackageFactory
-  class PremiumPackageFactory
-  class Hotel
-  class Transport
-  class Meal
-  PackageFactory <|-- EconomyPackageFactory
-  PackageFactory <|-- ComfortPackageFactory
-  PackageFactory <|-- PremiumPackageFactory
-  PackageFactory ..> Hotel
-  PackageFactory ..> Transport
-  PackageFactory ..> Meal
-}
-
-package "Builder" #F0FFF4 {
   class BookingBuilder {
+    -props
+    +reset() : BookingBuilder
     +forTour(id) : BookingBuilder
-    +onDate(d) : BookingBuilder
+    +onDate(date) : BookingBuilder
     +withTravelers(n) : BookingBuilder
+    +withPackage(level) : BookingBuilder
     +addService(key) : BookingBuilder
     +forCustomer(name, phone) : BookingBuilder
     +build() : Booking
   }
-  class BookingDirector {
-    +buildFromSelection(sel, customer, channel, quote) : Booking
-  }
-  BookingDirector o--> BookingBuilder
-}
-
-package "Prototype" #FFF0F6 {
   class Booking {
     +id, tourId, date, travelers
-    +services[], customer, quote
-    -state : BookingState
-    +clone() : Booking
-    +confirm() / pay() / cancel()
+    +services[], customer
+    +state : BookingState
   }
+  BookingDirector o--> BookingBuilder
+  BookingBuilder ..> Booking : creates
 }
-BookingBuilder ..> Booking : builds
 
-package "Singleton" #F7F0FF {
-  class BookingRepository <<Singleton>> {
-    -{static} instance
+package "Singleton" #FFF8F0 {
+  class BookingRepository <<singleton>> {
+    -{static} #instance : BookingRepository
     +{static} getInstance() : BookingRepository
     +getAll() : Booking[]
-    +save(b) / remove(id)
-    +saveDraft() / loadDraft()
+    +save(booking)
+    +remove(id)
+    +saveDraft(selection)
+    +addNotification(entry)
   }
+  BookingRepository ..> Booking : stores
 }
-BookingRepository --> Booking : stores
+
+class SmartTravelFacade
+SmartTravelFacade --> BookingDirector
+SmartTravelFacade --> BookingRepository : getInstance()
 @enduml

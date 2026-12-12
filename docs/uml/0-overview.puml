@@ -1,25 +1,23 @@
 @startuml overview
-title Smart Travel — общая архитектура (22 паттерна GoF)
+!pragma layout smetana
 skinparam shadowing false
+skinparam defaultFontName Arial
 skinparam componentStyle rectangle
 
-rectangle "index.html\n(Mediator, Memento, Observer, Iterator, Composite)" as IDX
-rectangle "booking.html\n(Command, Template Method, Visitor, Prototype)" as BKG
-rectangle "patterns.html\n(демо всех 22 паттернов)" as PAT
+rectangle "index.html\n(tour selection, price form)" as IDX
+rectangle "booking.html\n(booking, history)" as BKG
+rectangle "QuoteSubject → SummaryPanel, CurrencyPanel\n<<Observer>>" as OBS
 rectangle "SmartTravelFacade\n<<Facade>>" as F #EEEEEE
-
-rectangle "Каталог туров\nTourCollection <<Iterator>>\nTourCreator <<Factory Method>>\nCountryFactory <<Flyweight>>\nProgramGroup <<Composite>>" as CAT
-rectangle "Расчёт цены\nPackageFactory <<Abstract Factory>>\nServiceDecorator <<Decorator>>\nDiscountStrategy <<Strategy>>\nCachedRateProxy <<Proxy>>" as PRICE
-rectangle "Оформление\nValidator <<Chain of Responsibility>>\nBookingBuilder <<Builder>>\nBooking <<Prototype, State>>" as ORDER
-rectangle "Интеграции (демо)\nPaymentProcessor <<Adapter>>\nNotification × MessageChannel <<Bridge>>" as INT
+rectangle "Price calculation\nBaseTourPrice + ServiceDecorator <<Decorator>>\nPriceCalculator + DiscountStrategy <<Strategy>>" as PRICE
+rectangle "Booking assembly\nBookingDirector + BookingBuilder <<Builder>>" as ORDER
+rectangle "Catalogue, validation,\npayment, notifications" as OTHER
 database "localStorage\nBookingRepository <<Singleton>>" as DB
 
+IDX --> OBS
 IDX --> F
 BKG --> F
-PAT ..> F
-F --> CAT
 F --> PRICE
 F --> ORDER
-F --> INT
+F --> OTHER
 F --> DB
 @enduml
