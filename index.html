@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Travel — Саяхат агенттігі</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Smart Travel</div>
+    <nav>
+      <a href="index.html" class="active">Турлар</a>
+      <a href="booking.html">Брондау және тарих</a>
+      <a href="patterns.html">Паттерндер</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Тур таңдау</h1>
+
+    <div class="filter-bar">
+      <div class="chips" id="categoryChips">
+        <button type="button" class="chip active" data-category="all">Барлығы</button>
+        <button type="button" class="chip" data-category="beach">Жағажай</button>
+        <button type="button" class="chip" data-category="city">Қалалық</button>
+        <button type="button" class="chip" data-category="excursion">Экскурсиялық</button>
+      </div>
+      <select id="sortSelect">
+        <option value="default">Әдепкі рет</option>
+        <option value="price-asc">Алдымен арзан</option>
+        <option value="price-desc">Алдымен қымбат</option>
+      </select>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="layout">
+      <form id="bookingForm" novalidate onsubmit="return false">
+        <div class="form-group">
+          <label for="destination">Саяхаттайтын елді/қаланы таңдаңыз:</label>
+          <select id="destination"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="packageLevel">Тур пакеті:</label>
+          <select id="packageLevel"></select>
+          <div class="package-info" id="packageInfo"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="startDate">Басталатын күні:</label>
+          <input type="date" id="startDate">
+          <div class="field-error" data-error-for="date"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="travelers">Саяхатшылар саны (1–10 адам):</label>
+          <input type="number" id="travelers" value="1" min="1" max="10" step="1">
+          <div class="field-error" data-error-for="travelers"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="discountType">Жеңілдік:</label>
+          <select id="discountType"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Қосымша қызметтер:</label>
+          <div class="checkbox-group" id="services"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="promoCode">Промокод (бар болса енгізіңіз):</label>
+          <input type="text" id="promoCode" placeholder="Мысалы: SMART2026 (-5000 ₸)">
+        </div>
+
+        <div class="form-group">
+          <label>Төлем әдісі:</label>
+          <div class="radio-group" id="payment"></div>
+          <div class="hint" id="paymentHint"></div>
+        </div>
+      </form>
+
+      <aside class="summary" id="summary">
+        <h3>Есеп</h3>
+        <div id="summaryBody"></div>
+        <div class="currency-row">
+          <span>Басқа валютада:</span>
+          <select id="currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="RUB">RUB</option>
+          </select>
+          <b id="currencyValue">—</b>
+        </div>
+        <div class="muted" style="font-size:11px;margin-top:4px">Шартты демо-бағам, нақты бағам емес.</div>
+        <div class="btn-row">
+          <button type="button" class="secondary" id="undoBtn" title="Форманың алдыңғы күйін қайтару">↶ Қайтару</button>
+        </div>
+        <button type="button" id="bookBtn">Брондауды рәсімдеуге көшу</button>
+      </aside>
+    </div>
+  </div>
+
+  <footer>Smart Travel — «Бағдарламалық қамтамасыз етуді жобалау паттерндері» курсының оқу жобасы. Төлемдер мен хабарламалар — демо.</footer>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/structural/flyweight.js"></script>
+  <script src="js/structural/composite.js"></script>
+  <script src="js/behavioral/state.js"></script>
+  <script src="js/creational/factory-method.js"></script>
+  <script src="js/creational/abstract-factory.js"></script>
+  <script src="js/creational/prototype.js"></script>
+  <script src="js/creational/builder.js"></script>
+  <script src="js/behavioral/iterator.js"></script>
+  <script src="js/data/tours-data.js"></script>
+  <script src="js/creational/singleton.js"></script>
+  <script src="js/structural/adapter.js"></script>
+  <script src="js/structural/bridge.js"></script>
+  <script src="js/structural/decorator.js"></script>
+  <script src="js/structural/proxy.js"></script>
+  <script src="js/behavioral/strategy.js"></script>
+  <script src="js/behavioral/observer.js"></script>
+  <script src="js/behavioral/chain.js"></script>
+  <script src="js/behavioral/command.js"></script>
+  <script src="js/behavioral/memento.js"></script>
+  <script src="js/behavioral/mediator.js"></script>
+  <script src="js/behavioral/template-method.js"></script>
+  <script src="js/behavioral/visitor.js"></script>
+  <script src="js/structural/facade.js"></script>
+  <script src="js/pages/index-page.js"></script>
+  <script src="js/core/i18n.js"></script>
+</body>
+</html>

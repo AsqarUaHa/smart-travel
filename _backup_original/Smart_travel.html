@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Travel — Саяхат Агенттігі</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    /* Турлар сеткасы */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 12px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin: 0 0 5px 0;
+      color: #34495e;
+      font-size: 15px;
+    }
+    .card p {
+      font-size: 12px;
+      color: #666;
+      margin: 0;
+    }
+    .price {
+      font-weight: bold;
+      color: #e67e22;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    /* Форма стилі */
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    /* Нәтиже көрсету блогы */
+    .result-box {
+      background: #eef9f5;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      border-left: 5px solid #2ecc71;
+    }
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #27ae60;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Smart Travel — Тур Таңдау</h1>
+
+    <!-- 1. Турлар карточкалары -->
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" alt="Париж">
+        <div class="card-body">
+          <h3>Франция — Париж</h3>
+          <p>Эйфель мұнарасы, Лувр мұражайы</p>
+          <div class="price">450 000 ₸</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400" alt="Рим">
+        <div class="card-body">
+          <h3>Италия — Рим</h3>
+          <p>Колизей және Ватикан көрінісі</p>
+          <div class="price">420 000 ₸</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=400" alt="Түркия">
+        <div class="card-body">
+          <h3>Түркия — Анталия</h3>
+          <p>Жерорта теңізі, барлығы қосылған демалыс</p>
+          <div class="price">350 000 ₸</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Вьетнам">
+        <div class="card-body">
+          <h3>Вьетнам — Фукуок</h3>
+          <p>Тропиктік аралдар мен жағажайлар</p>
+          <div class="price">380 000 ₸</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Тур таңдау формасы және Календарь -->
+    <div class="form-group">
+      <label for="destination">Саяхаттайтын елді/қаланы таңдаңыз:</label>
+      <select id="destination" onchange="calculate()">
+        <option value="450000">Франция — Париж (450 000 ₸)</option>
+        <option value="420000">Италия — Рим (420 000 ₸)</option>
+        <option value="350000">Түркия — Анталия (350 000 ₸)</option>
+        <option value="380000">Вьетнам — Фукуок (380 000 ₸)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate">Басталатын күні (Календарь):</label>
+      <input type="date" id="startDate" onchange="calculate()">
+    </div>
+
+    <div class="form-group">
+      <label for="travelers">Саяхатшылар саны (Адам):</label>
+      <input type="number" id="travelers" value="1" min="1" max="10" oninput="calculate()">
+    </div>
+
+    <!-- 3. Автоматты баға есебі -->
+    <div class="result-box">
+      <p><b>Таңдалған бағыт:</b> <span id="resDest">Франция — Париж</span></p>
+      <p><b>Сапар күні:</b> <span id="resDate">Таңдалмады</span></p>
+      <p class="total">Жалпы бағасы: <span id="resPrice">450,000</span> ₸</p>
+    </div>
+
+    <button onclick="booking()">Турды брондау</button>
+  </div>
+
+  <script>
+    // Календарьға бүгінгі күнді әдепкі мән қылып қою
+    const dateInput = document.getElementById('startDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    // Автоматты есептеу функциясы
+    function calculate() {
+      const select = document.getElementById('destination');
+      const price = parseInt(select.value);
+      const people = parseInt(document.getElementById('travelers').value) || 1;
+      const date = dateInput.value;
+
+      const total = price * people;
+
+      document.getElementById('resDest').textContent = select.options[select.selectedIndex].text.split(' (')[0];
+      document.getElementById('resDate').textContent = date;
+      document.getElementById('resPrice').textContent = total.toLocaleString('ru-RU');
+    }
+
+    // Брондау батырмасы басылғанда
+    function booking() {
+      const dest = document.getElementById('resDest').textContent;
+      const date = document.getElementById('resDate').textContent;
+      const price = document.getElementById('resPrice').textContent;
+
+      alert(`Сәтті брондалды!\n\nБағыт: ${dest}\nКүні: ${date}\nБарлығы: ${price} ₸`);
+    }
+
+    // Бет жүктелгенде алғашқы есептеуді орындау
+    calculate();
+  </script>
+
+</body>
+</html>

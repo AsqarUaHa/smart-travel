@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Travel — Брондауды растау және Тарихы</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 650px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .summary-box {
+      background: #eef9f5;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 5px solid #2ecc71;
+    }
+    .summary-box p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #34495e;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    .btn-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-confirm { background: #27ae60; color: white; }
+    .btn-confirm:hover { background: #219653; }
+    .btn-back { background: #95a5a6; color: white; }
+    .btn-back:hover { background: #7f8c8d; }
+
+    .history-section {
+      margin-top: 30px;
+      border-top: 2px solid #eee;
+      padding-top: 20px;
+    }
+    .history-item {
+      background: #fdfefe;
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Брондауды рәсімдеу</h1>
+
+    <div class="summary-box" id="summaryBox"></div>
+
+    <div class="form-group">
+      <label for="fullName">Аты-жөніңіз:</label>
+      <input type="text" id="fullName" placeholder="Мысалы: Арман Серіков" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Телефон номеріңіз:</label>
+      <input type="tel" id="phone" placeholder="+7 (700) 000-00-00" required>
+    </div>
+
+    <div class="btn-container">
+      <button class="btn-back" onclick="goBack()">Артқа қайту</button>
+      <button class="btn-confirm" onclick="confirmBooking()">Брондауды растау</button>
+    </div>
+
+    <div class="history-section">
+      <h2>Брондар тарихы</h2>
+      <div id="historyList"><p style="color: #777; text-align: center;">Әзірге брондар жоқ.</p></div>
+    </div>
+  </div>
+
+  <script>
+    const bookingData = JSON.parse(localStorage.getItem('smartTravelBooking'));
+    const summaryBox = document.getElementById('summaryBox');
+
+    if (bookingData) {
+      summaryBox.innerHTML = `
+        <p><b>Таңдалған бағыт:</b> ${bookingData.dest}</p>
+        <p><b>Сапар күні:</b> ${bookingData.date}</p>
+        <p><b>Саяхатшылар саны:</b> ${bookingData.travelers} адам</p>
+        <p><b>Жеңілдік:</b> ${bookingData.discount}</p>
+        <p><b>Қосымша қызметтер:</b> ${bookingData.extras}</p>
+        <p><b>Төлем түрі:</b> ${bookingData.payment}</p>
+        <p><b>Жалпы төлем:</b> <span style="color: #27ae60; font-weight: bold; font-size: 16px;">${bookingData.price} ₸</span></p>
+      `;
+    } else {
+      summaryBox.innerHTML = `<p style="color: red;">Деректер табылмады. Басты бетке қайтыңыз.</p>`;
+    }
+
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+
+    function confirmBooking() {
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !phone) {
+        alert('Ләзем, аты-жөніңіз бен телефон номеріңізді толтырыңыз!');
+        return;
+      }
+
+      if (bookingData) {
+        const fullBookingRecord = {
+          ...bookingData,
+          name: name,
+          phone: phone,
+          time: new Date().toLocaleString()
+        };
+
+        // LocalStorage-ке тарихты сақтау
+        let history = JSON.parse(localStorage.getItem('smartTravelHistory')) || [];
+        history.push(fullBookingRecord);
+        localStorage.setItem('smartTravelHistory', JSON.stringify(history));
+
+        alert(`Құттықтаймыз, ${name}!\nСіздің броныңыз сәтті тіркелді.\nМенеджер жақын арада ${phone} номеріне хабарласады.`);
+        localStorage.removeItem('smartTravelBooking');
+        loadHistory();
+        window.location.href = 'index.html';
+      }
+    }
+
+    function loadHistory() {
+      const historyList = document.getElementById('historyList');
+      const history = JSON.parse(localStorage.getItem('smartTravelHistory')) || [];
+
+      if (history.length === 0) {
+        historyList.innerHTML = `<p style="color: #777; text-align: center;">Әзірге брондар жоқ.</p>`;
+        return;
+      }
+
+      historyList.innerHTML = history.reverse().map((item, index) => `
+        <div class="history-item">
+          <p><b>${index + 1}. Бағыт:</b> ${item.dest} (${item.date})</p>
+          <p><b>Аты-жөні:</b> ${item.name} | <b>Тел:</b> ${item.phone}</p>
+          <p><b>Қызметтер:</b> ${item.extras} | <b>Төлем:</b> ${item.payment}</p>
+          <p><b>Сомасы:</b> <span style="color: #27ae60; font-weight: bold;">${item.price} ₸</span> [Уақыты: ${item.time}]</p>
+        </div>
+      `).join('');
+    }
+
+    loadHistory();
+  </script>
+
+</body>
+</html>

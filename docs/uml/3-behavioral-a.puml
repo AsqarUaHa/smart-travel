@@ -1,0 +1,114 @@
+@startuml behavioral-1
+title Smart Travel — Поведенческие паттерны (1/2)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "Chain of Responsibility" #F2F9FF {
+  abstract class Validator {
+    #next : Validator
+    +setNext(v) : Validator
+    +handle(request)
+    #{abstract} check(request)
+  }
+  class TourSelectedValidator
+  class DateValidator
+  class TravelersValidator
+  class NameValidator
+  class PhoneValidator
+  Validator <|-- TourSelectedValidator
+  Validator <|-- DateValidator
+  Validator <|-- TravelersValidator
+  Validator <|-- NameValidator
+  Validator <|-- PhoneValidator
+  Validator o--> Validator : next
+}
+
+package "Command" #FFF8F0 {
+  abstract class Command {
+    +execute()
+    +undo()
+  }
+  class PayBookingCommand
+  class CancelBookingCommand
+  class DeleteBookingCommand
+  class ClearHistoryCommand
+  class CommandInvoker {
+    -history : Command[]
+    +run(cmd) +undo()
+  }
+  Command <|-- PayBookingCommand
+  Command <|-- CancelBookingCommand
+  Command <|-- DeleteBookingCommand
+  Command <|-- ClearHistoryCommand
+  CommandInvoker o--> "*" Command
+}
+
+package "Iterator" #F0FFF4 {
+  class TourCollection {
+    +createIterator(options) : TourIterator
+  }
+  class TourIterator {
+    +hasNext()
+    +next()
+    +reset()
+  }
+  TourCollection ..> TourIterator
+}
+
+package "Mediator + Memento + Observer" #FFF0F6 {
+  abstract class Mediator {
+    +notify(sender, event)
+  }
+  class BookingFormMediator
+  abstract class Colleague {
+    #mediator
+    +emit(event)
+  }
+  class TourSelect
+  class TourCards
+  class InputField
+  class PaymentGroup
+  Mediator <|-- BookingFormMediator
+  Colleague <|-- TourSelect
+  Colleague <|-- TourCards
+  Colleague <|-- InputField
+  Colleague <|-- PaymentGroup
+  Colleague --> Mediator
+  BookingFormMediator --> BookingForm
+
+  class BookingForm <<Originator>> {
+    +createMemento()
+    +restore(m)
+  }
+  class FormMemento <<Memento>> {
+    -state
+    +getState()
+  }
+  class FormHistory <<Caretaker>> {
+    +push(m)
+    +pop()
+  }
+  BookingForm ..> FormMemento
+  FormHistory o--> "*" FormMemento
+  BookingFormMediator --> FormHistory
+
+  class Subject {
+    +attach(o)
+    +detach(o)
+    +notify(data)
+  }
+  class QuoteSubject
+  interface QuoteObserver {
+    +update(quote)
+  }
+  class SummaryPanel
+  class CurrencyPanel
+  Subject <|-- QuoteSubject
+  QuoteObserver <|.. SummaryPanel
+  QuoteObserver <|.. CurrencyPanel
+  Subject o--> "*" QuoteObserver
+  BookingFormMediator --> QuoteSubject
+}
+
+@enduml

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Travel — Брондауды растау және тарихы</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Smart Travel</div>
+    <nav>
+      <a href="index.html">Турлар</a>
+      <a href="booking.html" class="active">Брондау және тарих</a>
+      <a href="patterns.html">Паттерндер</a>
+    </nav>
+  </header>
+
+  <div class="container" style="max-width:900px">
+    <h1>Брондауды рәсімдеу</h1>
+
+    <div id="result"></div>
+
+    <section id="checkout">
+      <div class="summary" style="position:static" id="draftSummary"></div>
+
+      <div id="customerForm">
+        <div class="form-group" style="margin-top:15px">
+          <label for="fullName">Аты-жөніңіз:</label>
+          <input type="text" id="fullName" placeholder="Мысалы: Арман Серіков" autocomplete="name">
+          <div class="field-error" data-error-for="name"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Телефон нөміріңіз:</label>
+          <input type="tel" id="phone" placeholder="+7 (700) 000-00-00" autocomplete="tel">
+          <div class="field-error" data-error-for="phone"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="channel">Хабарламаны қайда жіберу керек:</label>
+          <select id="channel">
+            <option value="sms">SMS</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="telegram">Telegram</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="secondary" id="backBtn">Артқа қайту</button>
+          <button type="button" class="success" id="confirmBtn">Брондауды растау</button>
+        </div>
+      </div>
+    </section>
+
+    <h2>Брондар тарихы</h2>
+    <div class="toolbar">
+      <button type="button" class="small-btn secondary" id="undoBtn" disabled>↶ Соңғы әрекетті болдырмау</button>
+      <button type="button" class="small-btn" id="csvBtn">CSV экспорт</button>
+      <button type="button" class="small-btn danger" id="clearBtn">Тарихты тазалау</button>
+    </div>
+    <div id="historyList"></div>
+
+    <h2>Статистика (санаттар бойынша)</h2>
+    <div id="stats"></div>
+
+    <h2>Хабарламалар журналы</h2>
+    <p class="muted" style="font-size:12px">Хабарламалар шын жіберілмейді — бұл демо-журнал.</p>
+    <ul class="outbox" id="outbox"></ul>
+  </div>
+
+  <footer>Smart Travel — оқу жобасы. Төлемдер мен хабарламалар — демо.</footer>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/structural/flyweight.js"></script>
+  <script src="js/structural/composite.js"></script>
+  <script src="js/behavioral/state.js"></script>
+  <script src="js/creational/factory-method.js"></script>
+  <script src="js/creational/abstract-factory.js"></script>
+  <script src="js/creational/prototype.js"></script>
+  <script src="js/creational/builder.js"></script>
+  <script src="js/behavioral/iterator.js"></script>
+  <script src="js/data/tours-data.js"></script>
+  <script src="js/creational/singleton.js"></script>
+  <script src="js/structural/adapter.js"></script>
+  <script src="js/structural/bridge.js"></script>
+  <script src="js/structural/decorator.js"></script>
+  <script src="js/structural/proxy.js"></script>
+  <script src="js/behavioral/strategy.js"></script>
+  <script src="js/behavioral/observer.js"></script>
+  <script src="js/behavioral/chain.js"></script>
+  <script src="js/behavioral/command.js"></script>
+  <script src="js/behavioral/memento.js"></script>
+  <script src="js/behavioral/mediator.js"></script>
+  <script src="js/behavioral/template-method.js"></script>
+  <script src="js/behavioral/visitor.js"></script>
+  <script src="js/structural/facade.js"></script>
+  <script src="js/pages/booking-page.js"></script>
+  <script src="js/core/i18n.js"></script>
+</body>
+</html>
